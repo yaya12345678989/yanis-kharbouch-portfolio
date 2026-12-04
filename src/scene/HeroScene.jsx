@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * Choreographed camera framing for Yanis's 16:9 3D clay-sculpted executive bust
- * against the stylized European CIB trading floor.
+ * Scroll camera framing presets for Yanis's 16:9 3D clay-sculpted executive bust.
+ * On pointer move, the head & shoulders stay 100% STILL — ONLY the eyes follow
+ * the cursor (matching about.senbuzy.com).
  */
 const STAGE_PRESETS = {
   hero: { zoom: 1.03, panX: 0.0, panY: 0.005 },
@@ -11,6 +12,7 @@ const STAGE_PRESETS = {
   'point-ece': { zoom: 1.16, panX: 0.17, panY: 0.04 },
   'point-bpce': { zoom: 1.2, panX: 0.19, panY: 0.04 },
   'point-bnp': { zoom: 1.24, panX: 0.2, panY: 0.05 },
+  'point-mandify': { zoom: 1.2, panX: 0.18, panY: 0.03 },
   'point-qrt': { zoom: 1.18, panX: 0.16, panY: 0.02 },
   works: { zoom: 1.05, panX: 0.04, panY: 0.0 },
 };
@@ -33,30 +35,18 @@ const FRAGMENT_SHADER = `
   uniform vec2 uPointer;
   uniform float uZoom;
   uniform vec2 uPan;
-  uniform float uBreath;
   uniform float uBlink;
 
-  // Sculpted 3D bust vs trading-floor depth relief map for cib_clay_bust_portrait_v3
-  float subjectDepth(vec2 uv) {
-    // Head dome centered at (0.50, 0.61)
-    vec2 hd = (uv - vec2(0.50, 0.61)) / vec2(0.125, 0.275);
-    float head = smoothstep(1.12, 0.12, dot(hd, hd));
-
-    // Nose protrusion centered at (0.50, 0.54)
-    vec2 ns = (uv - vec2(0.50, 0.54)) / vec2(0.036, 0.085);
-    float nose = exp(-dot(ns, ns) * 1.4) * 0.25;
-
-    // Tailored suit shoulders spanning lower torso
-    vec2 sh = (uv - vec2(0.50, 0.04)) / vec2(0.285, 0.34);
-    float torso = smoothstep(1.14, 0.2, dot(sh, sh));
-
-    return clamp(max(head + nose, torso * 0.9), 0.0, 1.0);
+  // Tight almond aperture strictly inside each eye opening (zero eyelid smudging)
+  float eyeAperture(vec2 uv, vec2 center) {
+    vec2 d = (uv - center) / vec2(0.0175, 0.0115);
+    return smoothstep(1.0, 0.28, dot(d, d));
   }
 
   void main() {
     float vpAspect = uViewport.x / max(uViewport.y, 1.0);
 
-    // Seamless full-bleed cover fit across desktop & mobile
+    // Full-bleed cover fit across desktop & mobile
     vec2 scale = vec2(1.0);
     if (vpAspect > uImgAspect) {
       scale.y = uImgAspect / vpAspect;
@@ -64,41 +54,34 @@ const FRAGMENT_SHADER = `
       scale.x = vpAspect / uImgAspect;
     }
 
-    vec2 centered = (vUv - 0.5) * scale / uZoom;
-    vec2 baseUv = centered + 0.5 + uPan + vec2(0.0, uBreath);
+    // Head & body stay 100% ROCK-STEADY STILL on mouse move (only scroll changes framing)
+    vec2 uv = (vUv - 0.5) * scale / uZoom + 0.5 + uPan;
+    uv = clamp(uv, vec2(0.002), vec2(0.998));
 
-    // 2.5D sculptural depth parallax separating clay bust from trading-floor bokeh
-    float depth = subjectDepth(clamp(baseUv, 0.0, 1.0));
-    vec2 parallax = uPointer * (depth - 0.3) * vec2(-0.017, -0.01);
-    vec2 uv = clamp(baseUv + parallax, vec2(0.002), vec2(0.998));
-
-    // Subtle living eye-gaze tracking calibrated to the 3D clay bust's two pupils
+    // ONLY the eyes follow the cursor (calibrated to cib_clay_bust_portrait_v4 eye centers)
     vec2 leftEye = vec2(0.448, 0.610);
     vec2 rightEye = vec2(0.552, 0.610);
-    float maskL = exp(-dot((uv - leftEye) / vec2(0.015, 0.017), (uv - leftEye) / vec2(0.015, 0.017)) * 1.9);
-    float maskR = exp(-dot((uv - rightEye) / vec2(0.015, 0.017), (uv - rightEye) / vec2(0.015, 0.017)) * 1.9);
+    float maskL = eyeAperture(uv, leftEye);
+    float maskR = eyeAperture(uv, rightEye);
     float eyeMask = clamp(maskL + maskR, 0.0, 1.0);
 
-    vec2 gazeShift = -uPointer * vec2(0.0055, 0.0055) * eyeMask;
+    vec2 gazeShift = -uPointer * vec2(0.0068, 0.0044) * eyeMask;
     vec2 sampleUv = clamp(uv + gazeShift, vec2(0.002), vec2(0.998));
 
     vec4 texColor = texture2D(uMap, sampleUv);
 
-    // Subtle natural blink across the sculpted eyelids
-    if (uBlink > 0.01 && eyeMask > 0.14) {
-      vec3 lidTone = vec3(0.50, 0.27, 0.17);
-      texColor.rgb = mix(texColor.rgb, lidTone, eyeMask * uBlink * 0.85);
+    // Natural top-down eyelid blink curtain (never washes out the iris when open)
+    if (uBlink > 0.02 && eyeMask > 0.05) {
+      float lidY = 0.622 - uBlink * 0.025;
+      float lidDrop = smoothstep(lidY - 0.003, lidY + 0.003, uv.y) * eyeMask;
+      vec3 lidSkin = vec3(0.46, 0.25, 0.16);
+      texColor.rgb = mix(texColor.rgb, lidSkin, lidDrop * 0.92);
     }
 
-    // Subtle edge vignette
+    // Subtle institutional edge vignette
     float distCenter = length((vUv - vec2(0.5, 0.48)) * vec2(1.08, 1.0));
     float vig = 1.0 - smoothstep(0.46, 1.06, distCenter) * 0.26;
     texColor.rgb *= vig;
-
-    // Dynamic warm champagne-gold rim sheen responding softly to cursor
-    float rimZone = smoothstep(0.16, 0.56, depth) * (1.0 - smoothstep(0.66, 0.96, depth));
-    float rimDir = clamp(dot(normalize(sampleUv - vec2(0.5, 0.55)), normalize(uPointer + vec2(0.25, 0.45))), 0.0, 1.0);
-    texColor.rgb += vec3(1.0, 0.85, 0.68) * rimZone * rimDir * 0.028;
 
     gl_FragColor = vec4(texColor.rgb, 1.0);
     #include <colorspace_fragment>
@@ -138,7 +121,6 @@ export default function HeroScene({ activeStage = 'hero', onReady }) {
       uPointer: { value: new THREE.Vector2(0, 0) },
       uZoom: { value: STAGE_PRESETS.hero.zoom },
       uPan: { value: new THREE.Vector2(0, 0) },
-      uBreath: { value: 0 },
       uBlink: { value: 0 },
     };
 
@@ -193,7 +175,7 @@ export default function HeroScene({ activeStage = 'hero', onReady }) {
     window.addEventListener('resize', onResize);
 
     let rafId = 0;
-    let nextBlink = 3.0;
+    let nextBlink = 3.2;
     let blinkProgress = 0;
     const clock = new THREE.Clock();
 
@@ -202,16 +184,17 @@ export default function HeroScene({ activeStage = 'hero', onReady }) {
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
 
-      pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 6.0);
-      pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 6.0);
+      // Smooth eye gaze tracking toward cursor
+      pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 8.5);
+      pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 8.5);
       uniforms.uPointer.value.set(pointer.x, pointer.y);
 
       if (elapsed > nextBlink) {
         blinkProgress = 1;
-        nextBlink = elapsed + 3.4 + Math.random() * 3.2;
+        nextBlink = elapsed + 3.8 + Math.random() * 3.4;
       }
       if (blinkProgress > 0) {
-        blinkProgress = Math.max(0, blinkProgress - dt * 8.0);
+        blinkProgress = Math.max(0, blinkProgress - dt * 9.0);
       }
       uniforms.uBlink.value = Math.sin(blinkProgress * Math.PI);
 
@@ -222,14 +205,13 @@ export default function HeroScene({ activeStage = 'hero', onReady }) {
       const targetPanX = isMobile ? 0.0 : preset.panX;
       const targetPanY = isMobile ? -0.07 : preset.panY;
 
-      const lerp = Math.min(1, dt * 3.2);
+      const lerp = Math.min(1, dt * 3.4);
       currentZoom += (targetZoom - currentZoom) * lerp;
       currentPanX += (targetPanX - currentPanX) * lerp;
       currentPanY += (targetPanY - currentPanY) * lerp;
 
       uniforms.uZoom.value = currentZoom;
       uniforms.uPan.value.set(currentPanX, currentPanY);
-      uniforms.uBreath.value = Math.sin(elapsed * 1.15) * 0.0025;
 
       renderer.render(scene, camera);
     };
