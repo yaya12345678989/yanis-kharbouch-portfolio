@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { CONTACT } from '../data/profile';
+import OrgLogo from './OrgLogo';
+
+const CARD_ORG = {
+  '01': 'bnp',
+  '02': 'qrt',
+  '03': 'bpce',
+  '04': 'mandify',
+};
 
 export default function WorksGallery({ works, lang, onSelectWork }) {
   const sectionRef = useRef(null);
@@ -56,7 +64,10 @@ export default function WorksGallery({ works, lang, onSelectWork }) {
               <div>
                 <div className="wk-card-top">
                   <div>
-                    <div className="wk-card-no">{cat.no}</div>
+                    <div className="wk-card-no-row">
+                      <OrgLogo org={CARD_ORG[cat.no] || 'bnp'} size={34} />
+                      <div className="wk-card-no">{cat.no}</div>
+                    </div>
                     <h3 className="wk-card-title">{cat.title}</h3>
                     <p className="wk-card-tagline">{cat.tagline}</p>
                   </div>

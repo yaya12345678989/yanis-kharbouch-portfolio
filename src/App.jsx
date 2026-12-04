@@ -3,6 +3,7 @@ import { CONTACT, COPY } from './data/profile';
 import HeroScene from './scene/HeroScene';
 import NoiseOverlay from './components/NoiseOverlay';
 import HeroChrome from './components/HeroChrome';
+import OrgLogo from './components/OrgLogo';
 import ResumeTimeline from './components/ResumeTimeline';
 import WorksGallery from './components/WorksGallery';
 import WorkModal from './components/WorkModal';
@@ -190,6 +191,24 @@ export default function App() {
           >
             <h1 className="about-title">{t.hero.title}</h1>
             <p className="about-body">{t.hero.body}</p>
+            <div className="hero-orgs" aria-label="Expériences et formation">
+              <span className="hero-org-pill">
+                <OrgLogo org="bnp" size={22} />
+                <span>BNP Paribas</span>
+              </span>
+              <span className="hero-org-pill">
+                <OrgLogo org="bpce" size={22} />
+                <span>Groupe BPCE</span>
+              </span>
+              <span className="hero-org-pill">
+                <OrgLogo org="qrt" size={22} />
+                <span>QRT × ENS · Top 1%</span>
+              </span>
+              <span className="hero-org-pill">
+                <OrgLogo org="ece" size={22} />
+                <span>ECE Paris</span>
+              </span>
+            </div>
             <div className="scroll-cue" aria-hidden="true">
               <span className="scroll-cue-label">{t.hero.scroll}</span>
               <div className="scroll-cue-track">

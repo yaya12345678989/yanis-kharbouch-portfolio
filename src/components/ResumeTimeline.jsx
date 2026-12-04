@@ -1,4 +1,13 @@
 import { CONTACT } from '../data/profile';
+import OrgLogo from './OrgLogo';
+
+const BADGE_TO_ORG = {
+  'is-prepa': 'prepa',
+  'is-ece': 'ece',
+  'is-bpce': 'bpce',
+  'is-bnp': 'bnp',
+  'is-qrt': 'qrt',
+};
 
 export default function ResumeTimeline({ title, entries, activePoint, lang }) {
   return (
@@ -8,6 +17,7 @@ export default function ResumeTimeline({ title, entries, activePoint, lang }) {
         <div className="timeline">
           {entries.map((entry) => {
             const isActive = activePoint === entry.id;
+            const orgKey = BADGE_TO_ORG[entry.badgeClass] || 'prepa';
             return (
               <article
                 key={entry.id}
@@ -18,7 +28,10 @@ export default function ResumeTimeline({ title, entries, activePoint, lang }) {
                 <div className="tl-body">
                   <div className="tl-period">{entry.period}</div>
                   <div className="tl-head">
-                    <div className={`tl-logo-chip ${entry.badgeClass}`}>{entry.badge}</div>
+                    <div className="tl-logo-wrap">
+                      <OrgLogo org={orgKey} size={42} />
+                      {orgKey === 'qrt' && <OrgLogo org="mandify" size={42} />}
+                    </div>
                     <h3 className="tl-place">{entry.place}</h3>
                   </div>
                   <div className="tl-role">{entry.role}</div>
