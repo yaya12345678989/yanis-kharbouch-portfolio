@@ -84,7 +84,7 @@ export const COPY = {
         place: 'QRT × ENS & Mandify · Paris',
         role: 'Concours Quant (Top 1 %) · Projet Ingénierie IA & Vente',
         points: [
-          'Concours QRT × ENS : 17e sur 1 900+ candidats (Top 1 %), 80,9 % de précision sur 527 000 lignes de marché.',
+          'Concours QRT × ENS : 14e sur 1 900+ candidats (Top 1 %), 80,9 % de précision sur 527 000 lignes de marché.',
           'Mandify (projet d’étude) : systèmes IA déployés pour des agences immobilières (agent vocal, 11 workflows n8n, 5 agents Claude Code) et cycle de vente mené seul (1er client : 40 k€ CA).',
           'Disponible dès janvier 2027 — Paris, Londres, Genève, Luxembourg (CDI, Graduate, VIE).',
         ],
@@ -211,11 +211,11 @@ export const COPY = {
             {
               slug: 'qrt-ranking',
               name: 'Prédiction de performance d’allocations d’actifs',
-              metric: '17e / 1 900+',
+              metric: '14e / 1 900+',
               tags: ['Top 1 %', '80,9 % précis'],
               kicker: 'Concours QRT × ENS · Nov. 2026',
               subtitle: "Défi quantitatif d'un fonds systématique majeur : prédire le signe du rendement du lendemain.",
-              badges: ['17e / 1 900+', 'Top 1 %', '80,9 % précision', '527 000 lignes', 'Python'],
+              badges: ['14e / 1 900+', 'Top 1 %', '80,9 % précision', '527 000 lignes', 'Python'],
               sections: [
                 {
                   heading: 'Le défi',
@@ -234,7 +234,7 @@ export const COPY = {
                 {
                   heading: 'Résultat',
                   quote:
-                    'Score public de 0,8094 — 17e place sur plus de 1 900 participants (Top 1 %), contre 0,50 au hasard.',
+                    'Score public de 0,8094 — 14e place sur plus de 1 900 participants (Top 1 %), contre 0,50 au hasard.',
                 },
               ],
             },
@@ -580,7 +580,7 @@ export const COPY = {
         place: 'QRT × ENS & Mandify · Paris',
         role: 'Quant Challenge (Top 1%) · AI & Client Engineering Project',
         points: [
-          'QRT × ENS Data Challenge: 17th of 1,900+ participants (Top 1%), 80.9% directional accuracy across 527k market rows.',
+          'QRT × ENS Data Challenge: 14th of 1,900+ participants (Top 1%), 80.9% directional accuracy across 527k market rows.',
           'Mandify (study project): AI voice & multi-agent systems deployed for real-estate clients, full solo sales cycle (first client: €40k revenue).',
           'Available January 2027 — Paris, London, Geneva, Luxembourg (Analyst, Graduate, VIE).',
         ],
@@ -707,11 +707,11 @@ export const COPY = {
             {
               slug: 'qrt-ranking',
               name: 'Asset Allocation Performance Forecasting',
-              metric: '17th / 1,900+',
+              metric: '14th / 1,900+',
               tags: ['Top 1%', '80.9% accuracy'],
               kicker: 'QRT × ENS Data Challenge · Nov 2026',
               subtitle: 'Predicting next-session directional returns for hidden multi-stock allocations.',
-              badges: ['17th / 1,900+', 'Top 1%', '80.9% accuracy', '527k rows', 'Python'],
+              badges: ['14th / 1,900+', 'Top 1%', '80.9% accuracy', '527k rows', 'Python'],
               sections: [
                 {
                   heading: 'The Problem',
@@ -729,7 +729,7 @@ export const COPY = {
                 },
                 {
                   heading: 'Result',
-                  quote: 'Public leaderboard score of 0.8094 — ranked 17th out of 1,900+ competitors (Top 1%).',
+                  quote: 'Public leaderboard score of 0.8094 — ranked 14th out of 1,900+ competitors (Top 1%).',
                 },
               ],
             },
