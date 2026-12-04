@@ -412,6 +412,92 @@ export const COPY = {
             },
           ],
         },
+        {
+          no: '05',
+          title: 'Hull 10e · 37 Projets',
+          tagline: 'Options, Futures & Dérivés · Données Réelles',
+          cover: './hull-charts/ch32.png',
+          footLabel: 'Sources réelles',
+          footText: 'FRED (32 séries 2020–déc. 2026) · U.S. Treasury 1M–30Y · Open-Meteo Paris · 37 scripts Python vérifiés',
+          items: [
+            {
+              slug: 'hull-block-1',
+              name: 'Ch. 01–09 · Futures, Courbe de Taux, Swaps & XVA',
+              metric: '9 projets',
+              tags: ['US Treasury', 'Jet Fuel', 'CVA/FVA'],
+              kicker: 'Hull 10e · Bloc 1 (Ch. 01 à 09) · Python',
+              subtitle: 'Couverture FX, cross-hedge kérosène, bootstrap zéro-coupon, CTD, IRS 5Y, CDO 2007 et XVA sur données réelles.',
+              badges: ['Ch. 01–09', 'US Treasury 03/12/2026', 'FRED', 'Bootstrap', 'XVA / CVA'],
+              hullRange: [1, 9],
+              chartImg: './hull-charts/ch04.png',
+              sections: [
+                {
+                  heading: 'Ce que démontre ce bloc',
+                  paragraphs: [
+                    "Chaque chapitre de la partie Taux & Futures du Hull est codé de zéro en Python et exécuté sur des séries de marché réelles (US Treasury 1M–30Y, FRED SOFR / €STR / Jet Fuel / Heating Oil / ICE BofA OAS).",
+                  ],
+                },
+              ],
+            },
+            {
+              slug: 'hull-block-2',
+              name: 'Ch. 10–21 · Options, BSM, Grecques, Smile & EDP',
+              metric: '12 projets',
+              tags: ['Delta-Hedge', 'SABR', 'Crank-Nicolson'],
+              kicker: 'Hull 10e · Bloc 2 (Ch. 10 à 21) · Python',
+              subtitle: 'Backtest delta-hedging S&P 500 réel, parité Call-Put, arbres CRR, smile SABR, Breeden-Litzenberger et benchmark EDP/MC.',
+              badges: ['Ch. 10–21', 'BSM EDP', 'Delta-Hedging', 'SABR Skew', 'Crank-Nicolson'],
+              hullRange: [10, 21],
+              chartImg: './hull-charts/ch19.png',
+              sections: [
+                {
+                  heading: 'Ce que démontre ce bloc',
+                  paragraphs: [
+                    "De la vérification de l'EDP BSM à 10⁻¹² jusqu'au backtest de delta-hedging sur le S&P 500 réel avec attribution Gamma-Thêta et extraction de densité risque-neutre.",
+                  ],
+                },
+              ],
+            },
+            {
+              slug: 'hull-block-3',
+              name: 'Ch. 22–28 · VaR/ES FRTB, GARCH, Crédit & Exotiques',
+              metric: '7 projets',
+              tags: ['FRTB 97,5%', 'CDS/CDO', 'Heston/LSM'],
+              kicker: 'Hull 10e · Bloc 3 (Ch. 22 à 28) · Python',
+              subtitle: 'VaR/ES multi-actifs, GARCH(1,1) MLE, échelle OAS réelle AA→CCC, pricer CDS/CDO, Autocall Phoenix, Heston et Margrabe.',
+              badges: ['Ch. 22–28', 'VaR & ES FRTB', 'GARCH(1,1)', 'CDS / CS01', 'Autocall & Heston'],
+              hullRange: [22, 28],
+              chartImg: './hull-charts/ch25.png',
+              sections: [
+                {
+                  heading: 'Ce que démontre ce bloc',
+                  paragraphs: [
+                    "Modélisation complète des risques de marché et de crédit sur données FRED 2020–2026 : backtest Bâle, calibration GARCH MLE, spreads OAS réels et pricing d'exotiques.",
+                  ],
+                },
+              ],
+            },
+            {
+              slug: 'hull-block-4',
+              name: 'Ch. 29–37 · Taux Avancés, Climat, Options Réelles & Crises',
+              metric: '9 projets',
+              tags: ['Hull-White 1F', 'PCA US', 'HDD Paris'],
+              kicker: 'Hull 10e · Bloc 4 (Ch. 29 à 37) · Python',
+              subtitle: 'Caps/Swaptions Black-76, Quanto Nikkei, Vasicek/CIR, arbre Hull-White exact (10⁻¹⁶), PCA 3-facteurs, HDD Paris réels et LTCM.',
+              badges: ['Ch. 29–37', 'Hull-White 1F', 'Multi-Courbes', 'Quanto Nikkei', 'HDD Paris'],
+              hullRange: [29, 37],
+              chartImg: './hull-charts/ch33.png',
+              sections: [
+                {
+                  heading: 'Ce que démontre ce bloc',
+                  paragraphs: [
+                    "Maîtrise des modèles de taux sans arbitrage (Hull-White 1F calibré à 10⁻¹⁶, PCA 3-facteurs US Treasury), dérivés climatiques sur températures réelles de Paris et analyse quantitative des crises Metallgesellschaft & LTCM.",
+                  ],
+                },
+              ],
+            },
+          ],
+        },
       ],
     },
   },
@@ -816,6 +902,92 @@ export const COPY = {
                   heading: 'Bridge to Markets Sales',
                   quote:
                     'It taught me to listen before I pitch — now I am bringing that client drive together with my ALM & fixed-income background to a CIB sales desk.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          no: '05',
+          title: 'Hull 10e · 37 Projects',
+          tagline: 'Options, Futures & Derivatives · Real Data',
+          cover: './hull-charts/ch32.png',
+          footLabel: 'Real Data Sources',
+          footText: 'FRED (32 series 2020–Dec 2026) · U.S. Treasury 1M–30Y · Open-Meteo Paris · 37 verified Python scripts',
+          items: [
+            {
+              slug: 'hull-block-1',
+              name: 'Ch. 01–09 · Futures, Yield Curve, Swaps & XVA',
+              metric: '9 projects',
+              tags: ['US Treasury', 'Jet Fuel', 'CVA/FVA'],
+              kicker: 'Hull 10e · Block 1 (Ch. 01–09) · Python',
+              subtitle: 'FX hedging, airline jet-fuel cross-hedge, zero-curve bootstrap, CTD futures, 5Y IRS, 2007 CDO waterfall & XVA on real data.',
+              badges: ['Ch. 01–09', 'US Treasury 12/03/2026', 'FRED', 'Bootstrap', 'XVA / CVA'],
+              hullRange: [1, 9],
+              chartImg: './hull-charts/ch04.png',
+              sections: [
+                {
+                  heading: 'What This Block Demonstrates',
+                  paragraphs: [
+                    'Every chapter of Hull’s Rates, Futures & Swaps foundation coded from first principles in Python and executed on dated market data (US Treasury 1M–30Y, FRED SOFR / €STR / Jet Fuel / Heating Oil / ICE BofA OAS).',
+                  ],
+                },
+              ],
+            },
+            {
+              slug: 'hull-block-2',
+              name: 'Ch. 10–21 · Options, BSM, Greeks, Smile & PDE',
+              metric: '12 projects',
+              tags: ['Delta-Hedge', 'SABR', 'Crank-Nicolson'],
+              kicker: 'Hull 10e · Block 2 (Ch. 10–21) · Python',
+              subtitle: 'Real S&P 500 delta-hedging backtest, Put-Call parity, CRR trees, SABR skew, Breeden-Litzenberger density & PDE/MC benchmark.',
+              badges: ['Ch. 10–21', 'BSM PDE', 'Delta-Hedging', 'SABR Skew', 'Crank-Nicolson'],
+              hullRange: [10, 21],
+              chartImg: './hull-charts/ch19.png',
+              sections: [
+                {
+                  heading: 'What This Block Demonstrates',
+                  paragraphs: [
+                    'From machine-precision BSM PDE verification to real S&P 500 dynamic delta-hedging backtests with Gamma-Theta P&L attribution and risk-neutral crash probability extraction.',
+                  ],
+                },
+              ],
+            },
+            {
+              slug: 'hull-block-3',
+              name: 'Ch. 22–28 · FRTB VaR/ES, GARCH, Credit & Exotics',
+              metric: '7 projects',
+              tags: ['FRTB 97.5%', 'CDS/CDO', 'Heston/LSM'],
+              kicker: 'Hull 10e · Block 3 (Ch. 22–28) · Python',
+              subtitle: 'Multi-asset VaR/ES, GARCH(1,1) MLE, real AA→CCC OAS ladder, CDS/CDO copula, Phoenix Autocall, Heston & Margrabe.',
+              badges: ['Ch. 22–28', 'VaR & ES FRTB', 'GARCH(1,1)', 'CDS / CS01', 'Autocall & Heston'],
+              hullRange: [22, 28],
+              chartImg: './hull-charts/ch25.png',
+              sections: [
+                {
+                  heading: 'What This Block Demonstrates',
+                  paragraphs: [
+                    'Full market & credit risk modelling on 2020–2026 FRED datasets: Basel VaR backtesting, GARCH MLE volatility forecasting, real OAS credit spreads, and exotic structuring.',
+                  ],
+                },
+              ],
+            },
+            {
+              slug: 'hull-block-4',
+              name: 'Ch. 29–37 · Rates Models, Weather, Real Options & Crises',
+              metric: '9 projects',
+              tags: ['Hull-White 1F', 'US PCA', 'Paris HDD'],
+              kicker: 'Hull 10e · Block 4 (Ch. 29–37) · Python',
+              subtitle: 'Black-76 Caps/Swaptions, Nikkei Quanto, Vasicek/CIR, exact Hull-White 1F tree (10⁻¹⁶ fit), 3-factor PCA, real Paris HDD & LTCM.',
+              badges: ['Ch. 29–37', 'Hull-White 1F', 'Multi-Curve', 'Nikkei Quanto', 'Paris HDD'],
+              hullRange: [29, 37],
+              chartImg: './hull-charts/ch33.png',
+              sections: [
+                {
+                  heading: 'What This Block Demonstrates',
+                  paragraphs: [
+                    'Mastery of no-arbitrage term-structure models (exact Hull-White 1F trinomial tree, 3-factor US Treasury PCA), real Paris weather HDD derivatives, and quantitative anatomy of Metallgesellschaft & LTCM.',
+                  ],
                 },
               ],
             },

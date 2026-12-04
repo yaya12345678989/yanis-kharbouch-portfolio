@@ -351,37 +351,65 @@ section.hero {
   margin: 0 auto 20px;
 }
 
+.org-logo-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+}
+
+.org-logo-plate.is-light-plate {
+  background: #f9f8f5;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.org-logo-plate.is-bnp-plate {
+  background: #00915a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.org-logo-plate.is-qrt-plate {
+  background: #0d1421;
+  border: 1px solid rgba(54, 169, 225, 0.42);
+}
+
+.org-logo-plate.is-hull-plate {
+  background: #121722;
+  border: 1px solid rgba(255, 217, 179, 0.45);
+}
+
+.org-logo-plate.is-dark-plate {
+  background: #141a26;
+  border: 1px solid rgba(244, 241, 234, 0.22);
+}
+
 .hero-org-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px 5px 6px;
+  padding: 5px 13px 5px 6px;
   border-radius: 999px;
-  background: rgba(12, 16, 24, 0.68);
-  border: 1px solid rgba(244, 241, 234, 0.16);
+  background: rgba(12, 16, 24, 0.72);
+  border: 1px solid rgba(244, 241, 234, 0.18);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: rgba(244, 241, 234, 0.9);
+  color: rgba(244, 241, 234, 0.92);
 }
 
-.hero-org-pill svg {
-  border-radius: 5px;
-  flex-shrink: 0;
+.hero-org-pill .org-logo-plate {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
 .tl-logo-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   flex-shrink: 0;
-}
-
-.tl-logo-wrap svg {
-  border-radius: 9px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
 }
 
 .wk-card-no-row {
@@ -679,7 +707,7 @@ section.resume {
 /* ==================== SECTION 3: WORKS STICKY HORIZONTAL GALLERY ==================== */
 section.works {
   position: relative;
-  height: 440vh;
+  height: 540vh;
 }
 
 .wk-gallery {
@@ -935,8 +963,8 @@ section.works {
 .wk-detail-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 65;
-  background: rgba(4, 6, 10, 0.66);
+  z-index: 120;
+  background: rgba(4, 6, 10, 0.72);
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
   animation: fadeIn 0.22s ease;
@@ -945,7 +973,7 @@ section.works {
 .wk-detail {
   position: fixed;
   inset: clamp(16px, 5vh, 56px) clamp(16px, 6vw, 120px);
-  z-index: 70;
+  z-index: 130;
   max-width: 960px;
   margin: auto;
   background: rgba(23, 27, 32, 0.98);
@@ -1119,6 +1147,109 @@ section.works {
 .wk-detail-link:hover {
   background: rgba(255, 217, 179, 0.12);
   transform: translateY(-1px);
+}
+
+.wk-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.wk-modal-actions .wk-detail-link {
+  margin-top: 0;
+}
+
+.hull-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.hull-ch-card {
+  background: rgba(12, 16, 24, 0.78);
+  border: 1px solid rgba(244, 241, 234, 0.12);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hull-ch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hull-ch-no {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hull-ch-date {
+  color: var(--muted);
+}
+
+.hull-ch-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.hull-ch-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(244, 241, 234, 0.08);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.08);
+}
+
+.hull-ch-metric {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.hull-ch-k {
+  color: var(--muted);
+}
+
+.hull-ch-v {
+  color: var(--accent);
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hull-ch-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(244, 241, 234, 0.78);
+}
+
+.hull-ch-link {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+  opacity: 0.88;
+}
+
+.hull-ch-link:hover {
+  opacity: 1;
+  text-decoration: underline;
 }
 
 @keyframes fadeIn {

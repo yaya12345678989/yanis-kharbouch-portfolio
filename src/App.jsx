@@ -230,6 +230,7 @@ export default function App() {
 
       <WorkModal
         item={selectedWork}
+        lang={lang}
         labels={{ close: t.works.close, visitLinkedin: t.works.visitLinkedin }}
         onClose={() => setSelectedWork(null)}
       />

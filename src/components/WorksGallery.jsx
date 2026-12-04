@@ -7,6 +7,7 @@ const CARD_ORG = {
   '02': 'qrt',
   '03': 'bpce',
   '04': 'mandify',
+  '05': 'hull',
 };
 
 export default function WorksGallery({ works, lang, onSelectWork }) {

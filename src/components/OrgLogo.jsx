@@ -1,265 +1,158 @@
 /**
- * Crisp institutional vector brand marks for Yanis's companies & institutions.
+ * Official high-resolution vector brand logos for Yanis's institutions & firms.
+ * Uses official SVG assets hosted in `public/logos/` with contrast-matched institutional plates.
  */
 export default function OrgLogo({ org, size = 40 }) {
+  const boxStyle = {
+    width: size,
+    height: size,
+    borderRadius: size <= 26 ? 6 : 9,
+  };
+
   switch (org) {
     case 'bnp':
-      // BNP Paribas iconic emerald green square with stylized 4-swallow flight curve
       return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 44 44"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="BNP Paribas"
-        >
-          <defs>
-            <linearGradient id="bnpGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#00a86b" />
-              <stop offset="55%" stopColor="#00915a" />
-              <stop offset="100%" stopColor="#006b42" />
-            </linearGradient>
-          </defs>
-          <rect width="44" height="44" rx="9" fill="url(#bnpGrad)" />
-          {/* 4 stylized flying stars/birds along upward arc */}
-          <path
-            d="M8.5 29.5c2.2-1.2 4.3-1.4 6.2-.7-1.6-.9-2.8-2.2-3.4-3.7.4 1.6-.6 3.2-2.8 4.4Z"
-            fill="#ffffff"
+        <span className="org-logo-plate is-bnp-plate" style={boxStyle} title="BNP Paribas">
+          <img
+            src="./logos/bnp_alt.svg"
+            alt="BNP Paribas"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
-          <path
-            d="M15.8 23.2c2.5-1.5 5.1-1.9 7.6-1.1-2-1.1-3.5-2.6-4.2-4.6.4 2-.9 4-3.4 5.7Z"
-            fill="#ffffff"
-          />
-          <path
-            d="M23.5 16.8c2.6-1.4 5.3-1.6 7.8-.7-2.1-1.2-3.6-2.7-4.4-4.7.4 2-.9 3.9-3.4 5.4Z"
-            fill="#ffffff"
-          />
-          <path
-            d="M31.4 12.2c2-.9 4-.9 5.8-.2-1.5-.9-2.5-2-3.1-3.4.3 1.4-.6 2.7-2.7 3.6Z"
-            fill="#ffffff"
-          />
-          <text
-            x="22"
-            y="38.2"
-            textAnchor="middle"
-            fill="#ffffff"
-            fontSize="6.8"
-            fontWeight="700"
-            letterSpacing="0.9"
-            fontFamily="Helvetica Neue, Inter, sans-serif"
-          >
-            BNP
-          </text>
-        </svg>
+        </span>
       );
 
     case 'bpce':
-      // Groupe BPCE signature deep plum-violet with dynamic white crescent/loop mark
+      // Official Groupe BPCE SVG has ~2.6:1 aspect ratio -> give crisp wide plate at timeline/card size!
       return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 44 44"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Groupe BPCE"
+        <span
+          className="org-logo-plate is-light-plate"
+          style={{
+            width: size <= 26 ? Math.round(size * 1.75) : Math.round(size * 1.85),
+            height: size,
+            borderRadius: size <= 26 ? 6 : 9,
+            padding: size <= 26 ? '2px 4px' : '4px 7px',
+          }}
+          title="Groupe BPCE"
         >
-          <defs>
-            <linearGradient id="bpceGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#6c3299" />
-              <stop offset="100%" stopColor="#421c66" />
-            </linearGradient>
-          </defs>
-          <rect width="44" height="44" rx="9" fill="url(#bpceGrad)" />
-          {/* Iconic BPCE stylized ribbon circle */}
-          <path
-            d="M22 8.5c-4.9 0-8.8 3.6-8.8 8.1 0 3.7 2.6 6.8 6.2 7.8-2.3-1.4-3.7-3.9-3.7-6.8 0-4.1 3.1-7.4 7.1-7.4 3.4 0 6.2 2.4 6.8 5.6.3-4.1-3-7.3-7.6-7.3Z"
-            fill="#ffffff"
+          <img
+            src="./logos/bpce_fr.svg"
+            alt="Groupe BPCE"
+            style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
           />
-          <path
-            d="M29.6 15.2c.6 3.5-1.5 6.8-4.8 7.9-1.9.6-4 .4-5.7-.4 1.6 1.6 4.1 2.4 6.6 1.8 4-1 6.4-4.9 5.4-8.8-.3-1.1-.8-2-1.5-2.8.1.8.1 1.5 0 2.3Z"
-            fill="#ffd9b3"
-          />
-          <text
-            x="22"
-            y="36.8"
-            textAnchor="middle"
-            fill="#ffffff"
-            fontSize="8.2"
-            fontWeight="700"
-            letterSpacing="0.8"
-            fontFamily="Helvetica Neue, Inter, sans-serif"
-          >
-            BPCE
-          </text>
-        </svg>
+        </span>
       );
 
     case 'ece':
-      // ECE Paris Engineering School teal-navy badge
       return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 44 44"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="ECE Paris"
+        <span
+          className="org-logo-plate is-light-plate"
+          style={{
+            width: size <= 26 ? Math.round(size * 1.65) : Math.round(size * 1.75),
+            height: size,
+            borderRadius: size <= 26 ? 6 : 9,
+            padding: size <= 26 ? '2px 4px' : '4px 7px',
+          }}
+          title="ECE Paris — Omnes Education"
         >
-          <defs>
-            <linearGradient id="eceGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#00738c" />
-              <stop offset="100%" stopColor="#09384a" />
-            </linearGradient>
-          </defs>
-          <rect width="44" height="44" rx="9" fill="url(#eceGrad)" />
-          <rect
-            x="4"
-            y="4"
-            width="36"
-            height="36"
-            rx="6"
-            stroke="rgba(255,217,179,0.35)"
-            strokeWidth="1"
+          <img
+            src="./logos/ece_fr.svg"
+            alt="ECE Paris"
+            style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
           />
-          <text
-            x="22"
-            y="24.5"
-            textAnchor="middle"
-            fill="#ffffff"
-            fontSize="12.5"
-            fontWeight="700"
-            letterSpacing="1.1"
-            fontFamily="Helvetica Neue, Inter, sans-serif"
-          >
-            ECE
-          </text>
-          <text
-            x="22"
-            y="34.5"
-            textAnchor="middle"
-            fill="#ffd9b3"
-            fontSize="5.8"
-            fontWeight="600"
-            letterSpacing="1.6"
-            fontFamily="Helvetica Neue, Inter, sans-serif"
-          >
-            PARIS
-          </text>
-        </svg>
+        </span>
       );
 
     case 'qrt':
-      // QRT (Qube Research & Technologies) sleek obsidian + gold isometric cube mark
       return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 44 44"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="QRT — Qube Research & Technologies"
-        >
-          <rect width="44" height="44" rx="9" fill="#12161f" />
-          <rect
-            x="1.5"
-            y="1.5"
-            width="41"
-            height="41"
-            rx="8"
-            stroke="rgba(255,217,179,0.45)"
-            strokeWidth="1.2"
+        <span className="org-logo-plate is-qrt-plate" style={boxStyle} title="QRT — Qube Research & Technologies">
+          <img
+            src="./logos/qrt_large.svg"
+            alt="QRT"
+            style={{ width: '82%', height: '82%', objectFit: 'contain', display: 'block' }}
           />
-          {/* Isometric wireframe cube */}
-          <path
-            d="M22 7.5L31 12.6V22.8L22 27.9L13 22.8V12.6L22 7.5Z"
-            stroke="#ffd9b3"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-          <path d="M22 7.5V17.7M22 17.7L31 12.6M22 17.7L13 12.6" stroke="#ffd9b3" strokeWidth="1.2" />
-          <text
-            x="22"
-            y="37.5"
-            textAnchor="middle"
-            fill="#f4f1ea"
-            fontSize="7.4"
-            fontWeight="700"
-            letterSpacing="1.4"
-            fontFamily="Helvetica Neue, Inter, sans-serif"
+        </span>
+      );
+
+    case 'hull':
+      return (
+        <span className="org-logo-plate is-hull-plate" style={boxStyle} title="Hull 10e — 37 Projets Quant">
+          <svg
+            width={Math.round(size * 0.78)}
+            height={Math.round(size * 0.78)}
+            viewBox="0 0 36 36"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Hull 10e"
           >
-            QRT
-          </text>
-        </svg>
+            <path
+              d="M5 26C10 25 13 13 18 11C23 9 26 21 31 19"
+              stroke="#ffd9b3"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+            />
+            <path
+              d="M5 29H31"
+              stroke="rgba(244,241,234,0.35)"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            <circle cx="18" cy="11" r="2.4" fill="#ffd9b3" />
+          </svg>
+        </span>
       );
 
     case 'mandify':
-      // Mandify minimalist dark-gold geometric M emblem
       return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 44 44"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Mandify"
-        >
-          <rect width="44" height="44" rx="9" fill="#161b26" />
-          <rect
-            x="1.5"
-            y="1.5"
-            width="41"
-            height="41"
-            rx="8"
-            stroke="rgba(244,241,234,0.22)"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M11 31V13L22 24L33 13V31"
-            stroke="#ffd9b3"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <span className="org-logo-plate is-dark-plate" style={boxStyle} title="Mandify">
+          <svg
+            width={Math.round(size * 0.68)}
+            height={Math.round(size * 0.68)}
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Mandify"
+          >
+            <path
+              d="M5 25V7L16 18L27 7V25"
+              stroke="#ffd9b3"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
       );
 
     default:
       // CPGE Lycée Gustave Eiffel · Bordeaux
       return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 44 44"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="CPGE PTSI"
-        >
-          <rect width="44" height="44" rx="9" fill="#f4f1ea" />
-          <path
-            d="M22 9L14.5 29H18.4L20.1 24H23.9L25.6 29H29.5L22 9ZM21 20.8L22 17.6L23 20.8H21Z"
-            fill="#141a26"
-          />
-          <text
-            x="22"
-            y="37.8"
-            textAnchor="middle"
-            fill="#141a26"
-            fontSize="6.4"
-            fontWeight="700"
-            letterSpacing="1.2"
-            fontFamily="Helvetica Neue, Inter, sans-serif"
+        <span className="org-logo-plate is-light-plate" style={boxStyle} title="CPGE PTSI — Lycée Gustave Eiffel">
+          <svg
+            width={Math.round(size * 0.82)}
+            height={Math.round(size * 0.82)}
+            viewBox="0 0 36 36"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="CPGE PTSI"
           >
-            PTSI
-          </text>
-        </svg>
+            <path
+              d="M18 5L11.5 23.5H15L16.4 19.2H19.6L21 23.5H24.5L18 5ZM17.1 16.4L18 13.4L18.9 16.4H17.1Z"
+              fill="#111827"
+            />
+            <text
+              x="18"
+              y="31.5"
+              textAnchor="middle"
+              fill="#111827"
+              fontSize="6.4"
+              fontWeight="700"
+              letterSpacing="1"
+              fontFamily="Helvetica Neue, Inter, sans-serif"
+            >
+              PTSI
+            </text>
+          </svg>
+        </span>
       );
   }
 }

@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { CONTACT } from '../data/profile';
+import { HULL_CHAPTERS, HULL_REPO_URL } from '../data/hullProjects';
 
-export default function WorkModal({ item, labels, onClose }) {
+export default function WorkModal({ item, labels, lang, onClose }) {
   useEffect(() => {
     if (!item) return undefined;
     const prevOverflow = document.body.style.overflow;
@@ -19,6 +20,10 @@ export default function WorkModal({ item, labels, onClose }) {
 
   if (!item) return null;
 
+  const hullList = item.hullRange
+    ? HULL_CHAPTERS.filter((c) => c.chapter >= item.hullRange[0] && c.chapter <= item.hullRange[1])
+    : [];
+
   return (
     <>
       <div className="wk-detail-backdrop" onClick={onClose} aria-hidden="true" />
@@ -32,9 +37,9 @@ export default function WorkModal({ item, labels, onClose }) {
           ✕
         </button>
 
-        {item.cover && (
+        {(item.chartImg || item.cover) && (
           <div className="wk-detail-banner">
-            <img src={item.cover} alt={item.name} />
+            <img src={item.chartImg || item.cover} alt={item.name} />
           </div>
         )}
 
@@ -73,16 +78,61 @@ export default function WorkModal({ item, labels, onClose }) {
                 {sec.quote && <blockquote>{sec.quote}</blockquote>}
               </div>
             ))}
+
+            {hullList.length > 0 && (
+              <div className="hull-chapter-grid">
+                {hullList.map((ch) => (
+                  <div className="hull-ch-card" key={ch.chapter}>
+                    <div className="hull-ch-head">
+                      <span className="hull-ch-no">CH. {String(ch.chapter).padStart(2, '0')}</span>
+                      <span className="hull-ch-date">{ch.data_date}</span>
+                    </div>
+                    <h3 className="hull-ch-title">
+                      {lang === 'en' ? ch.title_en : ch.title_fr}
+                    </h3>
+                    <div className="hull-ch-metrics">
+                      {Object.entries(ch.metrics).map(([k, v]) => (
+                        <div className="hull-ch-metric" key={k}>
+                          <span className="hull-ch-k">{k}</span>
+                          <span className="hull-ch-v">{v}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="hull-ch-note">{ch.takeaway_fr}</p>
+                    <a
+                      className="hull-ch-link"
+                      href={`${HULL_REPO_URL}/blob/main/${ch.script}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {ch.script} ↗
+                    </a>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          <a
-            className="wk-detail-link"
-            href={CONTACT.linkedin}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {labels.visitLinkedin} ↗
-          </a>
+          <div className="wk-modal-actions">
+            {hullList.length > 0 && (
+              <a
+                className="wk-detail-link"
+                href={HULL_REPO_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {lang === 'en' ? 'View all 37 Python projects on GitHub' : 'Voir les 37 projets Python sur GitHub'} ↗
+              </a>
+            )}
+            <a
+              className="wk-detail-link"
+              href={CONTACT.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {labels.visitLinkedin} ↗
+            </a>
+          </div>
         </div>
       </div>
     </>
